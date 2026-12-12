@@ -1,4 +1,4 @@
-name: Web App Docker Build and Push
+name: Smart System Docker Build and Push
 on:
     push:
         branches: main
