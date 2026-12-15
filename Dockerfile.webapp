@@ -11,6 +11,7 @@ RUN --mount=type=cache,target=/root/.npm \
 FROM node:lts-slim AS builder 
 WORKDIR /app
 ENV NODE_ENV=production
+ENV IS_DOCKER_BUILD=true
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY --exclude=smart-system --exclude=microcontroller . . 
 RUN --mount=type=secret,id=supabaseAnonKey,env=NEXT_PUBLIC_SUPABASE_ANON_KEY \
