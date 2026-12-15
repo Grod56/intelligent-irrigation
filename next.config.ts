@@ -1,15 +1,12 @@
 import type { NextConfig } from "next";
 
+const IS_DOCKER_BUILD = process.env.IS_DOCKER_BUILD;
+
 const nextConfig: NextConfig = {
 	sassOptions: {
 		implementation: "sass-embedded",
 	},
-	eslint: {
-		// Warning: This allows production builds to successfully complete even if
-		// your project has ESLint errors.
-		ignoreDuringBuilds: true,
-	},
-	output: "standalone",
+	output: IS_DOCKER_BUILD ? "standalone" : undefined,
 };
 
 export default nextConfig;
